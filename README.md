@@ -1,76 +1,57 @@
-# DealHunter AH
+# Koziny the Game
 
-Strona (GitHub Pages) do zarabiania golda na aukcjach WoW. Wczytujesz plik SavedVariables ze skanem AH
-(`Auctionator.lua` albo `DealHunterAH.lua` z naszego addona),
-a strona liczy lokalnie w przeglądarce (nic nie jest wysyłane na serwer):
+A single-player, first-person zombie survival game for modern desktop Chrome and Firefox. Survive the evening, break through buildings, and earn points for kills and destruction. The game uses TypeScript, Vite, Three.js, Rapier WebAssembly, and Web Audio. Assets load locally, with no account, game server, or music.
 
-- **Flipy do vendora** - kup na AH taniej, niż płaci kupiec.
-- **Flipy do profesji** - receptury (składniki od kupców liczone po cenie kupca) i rozbiór (disenchant).
-- **Flipy na AH** - aktualna najniższa cena kontra mediana z historii skanów, z trendem.
-- **Inwestycje z guidów** - przedmioty polecane w guidach z aktualną ceną i dystansem do typowej ceny.
+## Run and build
 
-Wszystko filtrowane po profesji i sortowane po zysku, koszcie i ROI. Zakładka **Strategie** zawiera guide
-(własnymi słowami, ze źródłami i oceną ich wiarygodności) dla wszystkich profesji.
-Prowizja i depozyt AH są domyślnie wyłączone.
+Use Node.js 22.12+ or 24 and npm. Run these commands in the repository root.
 
-## Źródła skanu
-- **Auctionator** (`Auctionator.lua`): baza cen jest zapisana jako binarny napis CBOR; strona go dekoduje (`docs/js/cbor.js`).
-  Auctionator zapisuje tylko najniższe ceny dzienne i ilość (mediana i średnia są niedostępne, używana jest najniższa cena).
-  Historia obejmuje dni, w których robiłeś skany, więc flipy według historii poprawiają się z każdym kolejnym skanem.
-- **Addon DealHunterAH** (patrz niżej): zapisuje też medianę i średnią oraz znane receptury.
+```sh
+npm ci
+npm run dev
+```
 
-## Addon DealHunterAH
-Zbieracz danych (bez własnego okna aukcji i bez automatyzacji): zapisuje ceny z **pełnego skanu AH zrobionego
-Auctionatorem** (najniższa cena, mediana, średnia, ilość, historia) oraz **znane receptury** postaci.
-Analizę robi strona. Addon niczego nie kupuje, nie wystawia i nie wysyła zapytań do AH.
+Open the URL Vite prints in a WebGL 2 browser. Select weather and graphics with the arrows and choose **Start game**. Allow mouse capture. In an embedded preview that restricts capture, drag with the right mouse button to look, or open the game in a standalone browser tab.
 
-- **Ceny:** skanuje Auctionator (pełny skan, "Full Scan"). Addon zapisuje tylko kompletne listy aukcji; zwykłe wyszukiwanie
-  pokazuje jedną stronę wyników, więc jest pomijane (`/dhah` pokaże, ile list pominięto). Plik `Auctionator.lua` też
-  można wgrać na stronę, ale addon dodaje medianę i średnią.
-- **Receptury:** skan uruchamiasz sam. Otwórz okno profesji (rozwiń wszystkie kategorie, wyłącz filtry) i kliknij przycisk
-  "Zapisz receptury" w oknie profesji albo wpisz `/dhah recipes`. Dotyczy też Enchantingu (osobne okno).
+```sh
+npm run build
+npm run preview
+```
 
-Instalacja i użycie:
-1. Pobierz `docs/DealHunterAH.zip` (link jest też na stronie) i rozpakuj do `World of Warcraft/<wersja>/Interface/AddOns/`
-   (powstanie folder `DealHunterAH`). Numer `Interface` w `.toc` to `20506` (TBC Anniversary 2.5.6) i `16001` (WoW Forever 1.60.1). Jeśli addon
-   jest "incompatible", sprawdź build komendą `/dump (select(4, GetBuildInfo()))` i zaznacz "Load out of date AddOns".
-2. Zrób pełny skan AH Auctionatorem. W czacie pojawi się "zapisano ceny N przedmiotów".
-3. W oknie każdej profesji kliknij "Zapisz receptury". Pojawi się "zapisano N nowych receptur".
-4. Wpisz `/reload` (plik zapisuje się przy `/reload` albo wylogowaniu) i wgraj na stronie
-   `WTF/Account/<konto>/SavedVariables/DealHunterAH.lua` (opcjonalnie razem z `Auctionator.lua`).
-   W Chrome i Edge kliknij raz „Połącz z plikami…” i wskaż pliki; potem po każdym skanie wystarczy `/reload` w grze
-   i przycisk „Odśwież z połączonych plików” (przeglądarka zapamiętuje połączenie, czasem pyta o zgodę na odczyt).
+The build checks TypeScript and creates the static site in `dist/`. Serve it over HTTP at the site root. The game bundle includes the physics runtime and can take a moment to initialize.
 
-Ceny u kupców addon odczytuje z klienta gry (dane z sieci mogą nie pasować do Forever): sprzedaż kupcowi po skanie AH albo
-`/dhah vendor`, kupno po otwarciu okna kupca. Strona używa ich przed danymi z katalogu.
-Komendy: `/dhah` (status), `/dhah recipes`, `/dhah vendor`, `/dhah item <link>`, `/dhah reset yes`.
-Diagnostyka, gdy po skanie nic się nie zapisuje: `/dhah debug` (jakie API aukcji ma klient, ile zdarzeń list widziano, ostatnia lista)
-i `/dhah spy` (włącz, zrób skan, potem `/dhah debug` pokaże, jakie zdarzenia aukcji faktycznie przychodzą; wyłącz tą samą komendą).
-Addon obsługuje trzy interfejsy aukcji: klasyczny (TBC, Classic Era), "replicate" i "browse" (WoW Forever beta; Auctionator w trybie
-"summary mode" daje wtedy tylko najniższą cenę i ilość na przedmiot). Okno profesji: klasyczne i nowe (`C_TradeSkillUI`).
-Po zmianach w `addon/` uruchom `python3 tools/pack_addon.py`.
+## Controls
 
-## Tryby gry
-Strona główna (`docs/index.html`) wybiera tryb. Dostępne tryby: **TBC Anniversary** (`docs/tbc/`, dane w `docs/data/tbc/`) i **WoW Forever** (`docs/forever/`,
-dane w `docs/data/forever/`). Oba mają te same funkcje (ten sam kod w `docs/js/`); różnią się tylko danymi.
-Dane Forever powstają z tabel DB2 builda `wowf` (`python3 tools/fetch_wago.py --product wowf`, potem `build_data.py`,
-`build_disenchant.py`, `build_vendors.py` z `WOWHEAD_GAME=classic` i własnym cache, na końcu `build_strategies_forever.py`).
-Dane rozbioru i kupców Forever pochodzą z bazy Wowheada "classic", więc mogą nieznacznie odbiegać od Forever.
+| Input | Action |
+| --- | --- |
+| W A S D / mouse | Move / look |
+| Shift / Space | Sprint / jump |
+| Left mouse | Fire or strike, hold to repeat |
+| R | Reload the equipped weapon |
+| 1–6 / wheel | Select a weapon / cycle |
+| Esc or P | Pause |
+| P or Resume | Continue |
+| F3 | Toggle measured frames per second |
+| Restart on game over | Reset the map, health, ammo, points and waves |
 
-## Struktura
-- `docs/` - strona (statyczna, bez zależności). Źródło dla GitHub Pages: gałąź domyślna, folder `/docs`.
-- `docs/js/` - silnik wyceny (`engine.js`), okazje (`opportunities.js`), parser SavedVariables (`luaparse.js`), UI (`app.js`).
-- `docs/data/tbc/` - `recipes.json`, `items.json` (DB2 z wago.tools), `vendors.json`, `disenchant.json` (Wowhead),
-  `strategies.json` (guide).
-- `tools/` - generatory danych:
-  - `fetch_wago.py` + `build_data.py` - receptury i przedmioty z tabel DB2 (wago.tools),
-  - `build_vendors.py`, `build_disenchant.py` - ceny u kupców i wyniki rozbioru (zakładki Wowheada, z cache'em w `data-raw/`),
-  - `build_strategies.py` - strategie i listy przedmiotów z guidów.
-- `addon/DealHunterAH/` - addon do gry (zbieracz cen i receptur); `docs/DealHunterAH.zip` to jego paczka do pobrania (`tools/pack_addon.py`). Niesprawdzony w grze.
-- `web-tests/` - testy strony: `node --test web-tests/site.test.mjs` (Node 20+).
-- `tests/` - testy Pythona (generatory danych, addon na atrapach API gry, paczka ZIP): `python3 -m unittest discover -s tests` (wymaga `pip install lupa`).
+| Key | Weapon | Role | Magazine + reserve | Reload |
+| --- | --- | --- | --- | --- |
+| 1 | Hatchet | Close combat and demolition | Unlimited | — |
+| 2 | Viper | Accurate pistol, double head damage | 12 + 120 | 1.26 s |
+| 3 | Bison | Ten-pellet shotgun | 6 + 54 | 2.1 s |
+| 4 | Lance | Fast, straight rocket with a 5 m blast | 3 + 21 | 2.1 s |
+| 5 | Arc | Gravity-driven mortar with a 6.7 m blast | 4 + 24 | 2.65 s |
+| 6 | Goliath | Slow projectile with a 10.5 m blast | 1 + 10 | 3.3 s |
 
-## Ograniczenia danych
-- Wyniki rozbioru to średnie z obserwacji graczy na Wowheadzie (nie z tabel serwera).
-- Lista przedmiotów u kupców pochodzi z Wowheada; uwzględniane są tylko oferty bez limitu zapasu, płatne samym złotem.
-- Wymagana umiejętność receptury to początek jej pomarańczowego zakresu (w danych klienta pole minimalne ma zawsze 1).
+Launchers damage the player at close range. Two zombies start on the street. Every 12 seconds of active play the next group grows by one, up to 80 simultaneous enemies. Kills earn 100 points, props 35, building sections 15, and full collapses an extra 500. Losing half the sections or all ground-floor supports triggers a collapse. Destruction, blast radii and structural behavior are fictional gameplay rules.
+
+## Map and data
+
+**Approximate layout.** The setting is centered on Wapienna 16 in Koziny, Łódź, Poland. The playable area extends about 100 metres in each direction. The intended geographic source was [OpenStreetMap](https://www.openstreetmap.org/search?query=Wapienna%2016%2C%20%C5%81%C3%B3d%C5%BA%2C%20Poland). Nominatim and Overpass requests were blocked during development. The street grid, entrances, courtyards, trees and props are original approximations. No OSM geometry was imported or verified. The game displays the requested credit to [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL).
+
+## Graphics, sound and asset credits
+
+- Clear evening, rain and storm share the same playable area. Lightning precedes thunder. Low, Medium and High change resolution, shadows, streetlight reflections, rain density and the active debris cap (24, 52 or 88). The simulation uses a fixed 60 Hz timestep.
+- The title illustration was generated for this project with OpenAI image generation. The game uses original procedural façades and pavement, foliage cutouts, props, character and weapon meshes, animation and particles. These in-game models and materials are placeholders for photorealistic art. Wet reflections are simulated highlights.
+- The original synthesized Web Audio effects are placeholders for field recordings. Local events use spatial panning and attenuation, with a continuous ambient rain layer.
+- Anton and Barlow Condensed via Fontsource (SIL OFL 1.1), Lucide icons (ISC and MIT), Three.js (MIT), and Rapier (Apache 2.0). See [third-party notices](public/THIRD-PARTY-NOTICES.txt).

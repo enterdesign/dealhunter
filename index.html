@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Koziny the Game</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <div id="view"></div>
+    <div id="menu">
+      <div id="actions">
+        <button id="sound" aria-label="Mute sound" title="Sound"></button>
+        <button id="full" aria-label="Toggle fullscreen" title="Fullscreen"></button>
+      </div>
+      <main>
+        <header>
+          <h1 aria-label="Koziny"><canvas id="title" width="1650" height="580"></canvas></h1>
+          <div class="subtitle">THE GAME</div>
+        </header>
+        <div id="result" hidden>
+          <h2></h2>
+          <p></p>
+        </div>
+        <button id="play"><span id="triangle"></span><span id="playText">Start game</span></button>
+        <section id="settings">
+          <div class="row">
+            <span id="weatherIcon"></span>Weather
+            <div id="weather" class="choice"></div>
+          </div>
+          <div class="row">
+            <span id="qualityIcon"></span>Graphics
+            <div id="quality" class="choice"></div>
+          </div>
+        </section>
+        <button id="controls"><span id="keyboard"></span>Controls</button>
+        <button id="back" hidden>Return to menu</button>
+      </main>
+      <footer><span id="pin"></span>Wapienna 16 <b>/</b> Łódź, Poland</footer>
+    </div>
+    <aside id="credit">
+      Approximate layout ·
+      <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener"
+        >© OpenStreetMap contributors</a
+      >
+    </aside>
+    <dialog>
+      <button id="close" aria-label="Close controls">×</button>
+      <h2>Controls</h2>
+      <dl>
+        <dt>Move / look</dt>
+        <dd>W A S D / Mouse</dd>
+        <dt>Sprint / jump</dt>
+        <dd>Shift / Space</dd>
+        <dt>Fire or strike</dt>
+        <dd>Left click</dd>
+        <dt>Reload</dt>
+        <dd>R</dd>
+        <dt>Switch weapons</dt>
+        <dd>Scroll / 1 – 6</dd>
+        <dt>Pause / resume</dt>
+        <dd>Esc / P</dd>
+        <dt>Show frame rate</dt>
+        <dd>F3</dd>
+      </dl>
+      <p>
+        Survive as long as you can. Destroy the horde and the neighborhood for points. Watch your distance
+        from blasts.
+      </p>
+    </dialog>
+    <div id="hud" hidden>
+      <div id="stats"><strong id="score"></strong> PTS &nbsp; / &nbsp; <span id="time"></span></div>
+      <div id="hp"><span>✚</span> <strong id="health"></strong><i></i></div>
+      <div id="arm">
+        <div id="weapon"></div>
+        <strong id="ammo"></strong>
+      </div>
+      <div id="cross"></div>
+      <div id="hit"></div>
+      <div id="notice"></div>
+      <div id="hurt"></div>
+    </div>
+    <div id="fps" hidden></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

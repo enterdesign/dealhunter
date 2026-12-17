@@ -1,0 +1,370 @@
+@import '@fontsource/anton/latin-400.css';
+@import '@fontsource/barlow-condensed/latin-600.css';
+@import '@fontsource/barlow-condensed/latin-ext-600.css';
+@import '@fontsource/barlow-condensed/latin-700.css';
+:root {
+  --accent: #ff762e;
+  --ink: #f3f0e5;
+  color: var(--ink);
+  font:
+    600 18px 'Barlow Condensed',
+    sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #080e10;
+  user-select: none;
+}
+[hidden] {
+  display: none !important;
+}
+#menu,
+#view,
+#hud,
+#hurt {
+  position: fixed;
+  inset: 0;
+}
+#menu {
+  background:
+    linear-gradient(90deg, rgba(4, 9, 10, 0.88), rgba(4, 9, 10, 0.55) 27%, transparent 57%),
+    linear-gradient(transparent 65%, #050909ad),
+    url('/koziny.png') center 40% / cover;
+}
+button {
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+  font: inherit;
+  letter-spacing: 0.09em;
+  padding: 0;
+  transition: 0.15s;
+}
+button:hover {
+  color: var(--accent);
+}
+button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+svg {
+  display: block;
+  width: 1.13em;
+  height: 1.13em;
+  stroke-width: 1.8;
+}
+#actions {
+  position: absolute;
+  right: 3.1vw;
+  top: 4.7vh;
+  display: flex;
+  gap: 12px;
+}
+#actions button {
+  height: 44px;
+  width: 44px;
+  background: #0a1013aa;
+  border: 1px solid #ffffff50;
+  border-radius: 50%;
+}
+main,
+footer {
+  left: 8vw;
+  position: absolute;
+}
+main {
+  width: min(31vw, 48vh, 480px);
+  top: 48.6%;
+  transform: translateY(-50%);
+  font-size: min(1.48vw, 2.25vh, 23px);
+}
+h1 {
+  margin: 0;
+}
+#title {
+  display: block;
+  width: 102%;
+  height: auto;
+  margin-left: -1%;
+}
+.subtitle {
+  display: flex;
+  gap: 0.6em;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.45em;
+  font-size: 1.38em;
+  margin: 0.26em 0 2.15em;
+  line-height: 1;
+}
+.subtitle:before,
+.subtitle:after {
+  content: '';
+  height: 2px;
+  background: #e9692c;
+  flex: 1;
+}
+.subtitle:after {
+  margin-left: -0.45em;
+}
+#play {
+  width: 100%;
+  height: 2.55em;
+  background-color: var(--accent);
+  color: #110f0b;
+  font-size: 1.42em;
+  font-weight: 700;
+  gap: 0.65em;
+  letter-spacing: 0.12em;
+  position: relative;
+  clip-path: polygon(0 0, 100% 0, 100% 81%, 97% 100%, 0 100%);
+}
+#play:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: var(--grain);
+  opacity: 0.19;
+}
+#triangle {
+  border-left: 0.56em solid;
+  border-top: 0.36em solid transparent;
+  border-bottom: 0.36em solid transparent;
+}
+#play:hover,
+#play:focus-visible {
+  background-color: #ff9b54;
+  transform: translateY(-2px);
+}
+#settings {
+  margin-top: 1.25em;
+}
+.row,
+#controls,
+#back {
+  display: flex;
+  align-items: center;
+  height: 3.16em;
+  text-transform: uppercase;
+  letter-spacing: 0.095em;
+  gap: 0.75em;
+  border-bottom: 1px solid #ffffff31;
+}
+.row > span,
+#keyboard {
+  color: #c7c9c4;
+}
+.choice {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 49%;
+  letter-spacing: 0.04em;
+  font-size: 1.02em;
+  color: var(--accent);
+}
+.choice button {
+  width: 1.8em;
+  height: 2.4em;
+  color: var(--ink);
+}
+.choice button:hover {
+  color: var(--accent);
+  background: #ffffff0b;
+}
+.choice svg {
+  stroke-width: 2.4;
+}
+#controls,
+#back {
+  border: none;
+}
+#controls {
+  margin-top: 0.18em;
+}
+footer,
+#credit {
+  bottom: 4.6vh;
+  display: flex;
+  align-items: center;
+}
+footer {
+  gap: 0.62em;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: clamp(13px, 1.15vw, 19px);
+}
+footer b,
+footer span {
+  color: var(--accent);
+}
+#credit {
+  position: fixed;
+  right: 3.1vw;
+  gap: 0.35em;
+  color: #d4d7d6;
+  font:
+    12px Arial,
+    sans-serif;
+  text-shadow: 0 1px 3px #000;
+}
+a {
+  color: inherit;
+}
+body.playing #credit {
+  bottom: 5px;
+  right: 10px;
+  font-size: 10px;
+  opacity: 0.72;
+}
+dialog {
+  background: #10181bf7;
+  color: inherit;
+  padding: 34px;
+  border: 1px solid #ffffff40;
+  width: min(420px, 95vw);
+}
+dialog::backdrop {
+  background: #030609ba;
+  backdrop-filter: blur(6px);
+}
+h2 {
+  font: 400 2.45em Anton;
+  text-transform: uppercase;
+  margin: 0;
+}
+dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  line-height: 2;
+}
+dd {
+  color: var(--accent);
+  margin: 0;
+  text-align: right;
+}
+p {
+  color: #cbcfcf;
+  line-height: 1.45;
+}
+#close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  font-size: 30px;
+}
+#result {
+  margin-bottom: 1.8em;
+}
+#result p {
+  margin: 6px 0;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+}
+#hud {
+  pointer-events: none;
+  text-shadow: 0 1px 4px #000;
+  letter-spacing: 0.08em;
+  background: radial-gradient(transparent 46%, #0007);
+  text-transform: uppercase;
+}
+#stats,
+#arm,
+#hp,
+#notice,
+#fps {
+  position: absolute;
+}
+#stats {
+  top: 4%;
+  right: 3%;
+}
+#hp,
+#arm {
+  bottom: 6%;
+  font-size: 22px;
+}
+#hp {
+  left: 3%;
+  width: 170px;
+}
+#arm {
+  right: 3%;
+  text-align: right;
+}
+#hp span,
+#weapon,
+#score {
+  color: var(--accent);
+}
+strong {
+  font-size: 1.7em;
+}
+#hp i {
+  display: block;
+  background: linear-gradient(to right, var(--accent) var(--life), #ffffff36 var(--life));
+  height: 6px;
+}
+#cross,
+#hit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 2px black;
+}
+#hit {
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--accent);
+  background: transparent;
+  opacity: 0;
+}
+#notice {
+  left: 50%;
+  top: 61%;
+  transform: translateX(-50%);
+}
+#hurt {
+  box-shadow: inset 0 0 100px 28px #b90e0e;
+  opacity: 0;
+}
+#fps {
+  left: 14px;
+  top: 12px;
+  background: #0009;
+  padding: 5px;
+  font: 14px monospace;
+}
+@media (max-aspect-ratio: 1/1) {
+  main {
+    width: min(75vw, 47vh);
+    font-size: min(3.55vw, 2.2vh);
+  }
+  #menu {
+    background-position: 66% center;
+  }
+  footer {
+    bottom: 7%;
+  }
+  #credit {
+    left: 8vw;
+    bottom: 2.5%;
+  }
+}
